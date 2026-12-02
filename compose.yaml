@@ -1,0 +1,15 @@
+services:
+  chc-calendar:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      CHC_USERNAME: ${CHC_USERNAME:-chc}
+      CHC_PASSWORD: ${CHC_PASSWORD:-216}
+      CHC_SECURE_COOKIES: ${CHC_SECURE_COOKIES:-false}
+      DATA_DIR: /data
+    volumes:
+      - chc_signout_data:/data
+    restart: unless-stopped
+volumes:
+  chc_signout_data:
