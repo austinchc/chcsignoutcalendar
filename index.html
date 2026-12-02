@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CHC Employee Sign-Out Calendar</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="dashboard-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">ch</span>
+        <div class="brand-names"><strong>Construction Hardware Co.</strong><span>Employee Sign-Out</span></div>
+      </div>
+      <div class="header-right">
+        <span class="live-indicator"><span class="indicator-dot"></span> Shared calendar</span>
+        <button class="header-logout" type="button" id="logoutBtn">Sign out <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="page-heading">
+      <div><p class="eyebrow">TEAM AVAILABILITY</p><h1>Who's out of the office?</h1><p>One place to see job visits, work from home, time off, and more.</p></div>
+      <div class="heading-actions"><button type="button" id="exportBtn" class="button secondary"><span aria-hidden="true">↓</span> Export month</button><button type="button" id="newEntryBtn" class="button primary"><span aria-hidden="true">＋</span> New sign-out</button></div>
+    </section>
+
+    <section class="summary-grid" aria-label="Calendar summary">
+      <div class="summary-card"><div class="summary-label"><span class="summary-icon green">↗</span> Out right now</div><div class="summary-bottom"><strong id="outNow">—</strong><span>Currently away</span></div></div>
+      <div class="summary-card"><div class="summary-label"><span class="summary-icon blue">▣</span> Scheduled today</div><div class="summary-bottom"><strong id="todayCount">—</strong><span>Sign-out entries</span></div></div>
+      <div class="summary-card"><div class="summary-label"><span class="summary-icon purple">▤</span> This week</div><div class="summary-bottom"><strong id="weekCount">—</strong><span>Scheduled sign-outs</span></div></div>
+    </section>
+
+    <section class="content-grid">
+      <div class="calendar-panel panel">
+        <div class="panel-heading calendar-heading">
+          <div><p class="eyebrow">CALENDAR</p><h2 id="calendarTitle">Loading calendar…</h2></div>
+          <div class="calendar-navigation"><button class="icon-button" id="prevBtn" aria-label="Previous period" title="Previous">‹</button><button class="button today-button" id="todayBtn">Today</button><button class="icon-button" id="nextBtn" aria-label="Next period" title="Next">›</button></div>
+        </div>
+        <div class="calendar-options">
+          <div class="filter-row">
+            <label class="sr-only" for="filterEmployee">Filter by employee</label><select id="filterEmployee" aria-label="Filter by employee"><option value="">All employees</option></select>
+            <label class="sr-only" for="filterCategory">Filter by category</label><select id="filterCategory" aria-label="Filter by category"><option value="">All categories</option></select>
+          </div>
+          <div class="view-switch" aria-label="Calendar view"><button id="monthView" class="active" aria-pressed="true">Month</button><button id="weekView" aria-pressed="false">Week</button></div>
+        </div>
+        <div class="calendar-scroll"><div class="calendar-grid" id="calendarGrid" role="group" aria-label="Employee sign-out calendar"></div></div>
+        <div class="calendar-footer"><div class="legend"><span><i class="category-dot job"></i>Job</span><span><i class="category-dot wfh"></i>WFH</span><span><i class="category-dot personal"></i>Personal</span><span><i class="category-dot vacation"></i>Vacation</span><span><i class="category-dot other"></i>Other</span></div><span class="sync-status" id="syncStatus">Loading…</span></div>
+      </div>
+
+      <aside class="details-panel panel" aria-label="Sign-outs for selected day">
+        <div class="details-header"><div><p class="eyebrow">DAY DETAILS</p><h2 id="selectedDateTitle">Today</h2><p id="selectedDateSubtitle">Sign-outs for this date</p></div><button class="detail-add" id="dayAddBtn" aria-label="Add sign-out on selected day" title="Add sign-out">＋</button></div>
+        <div class="selected-count"><span id="selectedCount">0 sign-outs</span><span id="selectedYear"></span></div>
+        <div class="day-entries" id="dayEntries"><p class="empty-state">Loading…</p></div>
+        <div class="details-note"><span aria-hidden="true">ⓘ</span> Select a day to view its entries. Changes are shared with everyone signed in.</div>
+      </aside>
+    </section>
+    <footer class="footer"><span>© Construction Hardware Co. · Internal employee calendar</span><span>All times shown in Pacific Time</span></footer>
+  </main>
+
+  <dialog id="entryDialog" class="entry-dialog" aria-labelledby="dialogTitle">
+    <form id="entryForm">
+      <div class="modal-header"><div><p class="eyebrow">EMPLOYEE AVAILABILITY</p><h2 id="dialogTitle">New sign-out</h2><p>Record where someone will be and when they're expected back.</p></div><button type="button" id="dialogClose" class="close-button" aria-label="Close">×</button></div>
+      <div class="form-body">
+        <div class="field"><label for="employee">Employee <span class="required">*</span></label><select id="employee" name="employee" required><option value="">Select an employee</option></select></div>
+        <div class="field"><label for="category">Category <span class="required">*</span></label><select id="category" name="category" required></select></div>
+        <div class="form-row"><div class="field"><label for="startDate">Start date <span class="required">*</span></label><input type="date" id="startDate" name="startDate" required></div><div class="field"><label for="endDate">End date <span class="required">*</span></label><input type="date" id="endDate" name="endDate" required></div></div>
+        <label class="check-row" for="allDay"><input type="checkbox" id="allDay" name="allDay"><span><strong>All day</strong><small>Useful for WFH, vacation, and full-day absences</small></span></label>
+        <div id="timeFields" class="form-row"><div class="field"><label for="startTime">Time out <span class="required">*</span></label><input type="time" id="startTime" name="startTime" required></div><div class="field"><label for="endTime">Expected return <span class="required">*</span></label><input type="time" id="endTime" name="endTime" required></div></div>
+        <div class="field"><label for="location">Job site / location <span class="optional">optional</span></label><input id="location" name="location" maxlength="150" placeholder="e.g., Customer visit, home, or location"></div>
+        <div class="field"><label for="notes">Notes <span class="optional">optional</span></label><textarea id="notes" name="notes" rows="3" maxlength="1000" placeholder="Any additional details…"></textarea></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="button secondary" id="cancelBtn">Cancel</button><button type="submit" class="button primary" id="saveBtn">Save sign-out</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

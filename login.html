@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Sign in | CHC Employee Calendar</title><link rel="stylesheet" href="/app.css"></head>
+<body class="login-page">
+  <main class="login-shell">
+    <div class="login-brand"><div class="brand-icon large">ch</div><div><span class="brand-company">Construction Hardware Co.</span><span class="brand-caption">Employee Sign-Out Calendar</span></div></div>
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-lock" aria-hidden="true">↳</div>
+      <h1 id="login-title">Welcome back</h1>
+      <p>Sign in to see who is out and manage employee sign-outs.</p>
+      <form id="loginForm" autocomplete="on">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p class="error-message" id="loginError" role="alert" hidden></p>
+        <button class="button primary full-width" id="loginButton">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+    <p class="login-footnote">Authorized CHC personnel only. Shared calendar, no Microsoft 365 account required.</p>
+  </main>
+  <script src="/login.js" defer></script>
+</body></html>
